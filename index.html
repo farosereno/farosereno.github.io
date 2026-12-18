@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de Sopas de Letras Gratis en Español (con Ñ) | Imprimible y Letra Grande</title>
+<meta name="description" content="Crea sopas de letras gratis en español con tus propias palabras. Admite la Ñ, opción de letra grande para adultos mayores, soluciones e impresión o PDF en un clic. Sin registro.">
+<link rel="canonical" href="https://farosereno.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F4C5C'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F2A541' font-family='Arial' font-weight='bold'%3EÑ%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Generador de Sopas de Letras Gratis en Español">
+<meta property="og:description" content="Con tus palabras, con Ñ, letra grande y soluciones. Imprime o guarda en PDF.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Generador de Sopas de Letras en Español","applicationCategory":"EducationalApplication","operatingSystem":"Cualquiera","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ediciones Faro Sereno"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿El generador de sopas de letras es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es gratis, no requiere registro y puedes imprimir todas las sopas que quieras."}},
+{"@type":"Question","name":"¿Funciona con la letra Ñ y con tildes?","acceptedAnswer":{"@type":"Answer","text":"Sí. La Ñ se mantiene siempre. Las tildes se pueden quitar de la cuadrícula para que sea más fácil, o mantener."}},
+{"@type":"Question","name":"¿Cómo hago una sopa de letras para adultos mayores?","acceptedAnswer":{"@type":"Answer","text":"Activa la opción Letra grande y elige el nivel Fácil: las palabras solo van de izquierda a derecha y de arriba hacia abajo, con letras grandes al imprimir."}},
+{"@type":"Question","name":"¿Cómo la guardo en PDF?","acceptedAnswer":{"@type":"Answer","text":"Pulsa Imprimir / PDF y en la ventana de impresión elige Guardar como PDF."}}]}
+</script>
+<style>
+:root{--fondo:#0F4C5C;--acento:#F2A541;--claro:#FDF6E3;--tinta:#1d2a2e;--gris:#6b7b80;--borde:#d6dde0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:#f5f7f7;line-height:1.5}
+header{background:var(--fondo);color:var(--claro);padding:28px 20px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.3rem)}
+header p{margin:0;opacity:.9}
+.marca{display:inline-block;background:var(--acento);color:var(--fondo);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.8rem;margin-bottom:10px;letter-spacing:.04em}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.app{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+.panel,.hoja-wrap,.info,.cta{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;padding:9px 10px;border:1px solid var(--borde);border-radius:8px;font:inherit}
+textarea{min-height:180px;resize:vertical}
+.fila{display:flex;gap:10px}.fila>div{flex:1}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;margin:10px 0 0}
+.check input{width:18px;height:18px}
+.ayuda{color:var(--gris);font-size:.85rem;margin:4px 0 0}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.prim{background:var(--fondo);color:#fff}.sec{background:#e7eef0;color:var(--fondo)}.acc{background:var(--acento);color:var(--fondo)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.aviso{margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff4e0;color:#7a4b00;font-size:.9rem;display:none}
+.hoja h2{margin:0 0 12px;font-size:1.5rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(var(--n),1fr);border:2px solid #333;width:100%;max-width:640px;margin:0 auto;aspect-ratio:1;user-select:none}
+.grid div{display:flex;align-items:center;justify-content:center;border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;font-weight:700;font-size:calc(min(640px,100vw - 80px) / var(--n) * .45);cursor:pointer}
+.grid.grande div{font-size:calc(min(640px,100vw - 80px) / var(--n) * .62)}
+.grid div.marcada{background:#ffe2a8}
+.grid.ver-sol div.sol{background:#cfe3e6}
+.lista{columns:3 160px;margin:16px auto 0;max-width:640px;padding:0;list-style:none}
+.lista li{break-inside:avoid;padding:2px 0;font-size:1.05rem}
+.lista li::before{content:"☐ ";color:#777}
+.lista.grande li{font-size:1.3rem}
+.cta{margin-top:20px;background:var(--claro);border-color:#ecdcb6}
+.secciones{padding-left:18px}.secciones li{margin:6px 0}.secciones a{color:var(--fondo)}
+.navsup{margin-top:10px}.navsup a{color:var(--claro);margin:0 8px;font-size:.95rem}
+.cta h3{margin:0 0 6px}.cta a.boton{display:inline-block;margin-top:8px;background:var(--fondo);color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;margin-right:8px}
+.info{margin-top:20px}.info h2{margin-top:0}
+footer{text-align:center;color:var(--gris);font-size:.85rem;padding:30px 20px}
+.solo-print{display:none}
+@media print{
+  @page{size:auto;margin:12mm}
+  body{background:#fff}
+  header,.panel,.cta,.info,footer,.botones,.no-print{display:none!important}
+  main{padding:0;max-width:none}.app{display:block}
+  .hoja-wrap{border:0;padding:0}
+  .hoja{page-break-after:always}
+  .grid{max-width:180mm;width:180mm;border-width:1.5pt}
+  .grid div{font-size:calc(180mm/var(--n)*0.42)!important;cursor:default}
+  .grid.grande div{font-size:calc(180mm/var(--n)*0.55)!important}
+  .grid div.marcada{background:none}
+  .grid.ver-sol div.sol{background:none}
+  .lista{max-width:180mm}
+  .solo-print{display:block}
+  #hojaSol .grid div.sol{background:#d0d0d0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #hojaSol .grid div{font-size:calc(180mm/var(--n)*0.42)!important}
+  .sin-sol #hojaSol{display:none}
+  .pie-print{text-align:center;font-size:9pt;color:#777;margin-top:8mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">EDICIONES FARO SERENO</div>
+  <h1>Generador de Sopas de Letras en Español</h1>
+  <p>Gratis · Con Ñ · Letra grande opcional · Con soluciones · Imprime o guarda en PDF</p>
+  <nav class="navsup"><a href="sopas-de-letras/">Sopas para imprimir</a> · <a href="sopas-de-letras-ninos/">Sopas para niños</a> · <a href="sudokus/">Sudokus</a></nav>
+</header>
+<main>
+  <div class="app">
+    <section class="panel" aria-label="Opciones">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" value="Frutas" maxlength="60">
+      <label for="palabras">Palabras (una por línea o separadas por comas)</label>
+      <textarea id="palabras">manzana
+plátano
+naranja
+frutilla
+sandía
+piña
+durazno
+cereza
+limón
+mandarina
+uva
+kiwi</textarea>
+      <p class="ayuda">Hasta 30 palabras. Los espacios se eliminan (ej.: «arroz con leche» → ARROZCONLECHE).</p>
+      <div class="fila">
+        <div><label for="nivel">Dificultad</label>
+          <select id="nivel">
+            <option value="facil">Fácil (→ ↓)</option>
+            <option value="media" selected>Media (+ diagonales)</option>
+            <option value="dificil">Difícil (+ al revés)</option>
+          </select></div>
+        <div><label for="tam">Tamaño</label>
+          <select id="tam"><option value="auto" selected>Automático</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="grande"> Letra grande (adultos mayores)</label>
+      <label class="check"><input type="checkbox" id="tildes" checked> Quitar tildes en la cuadrícula</label>
+      <label class="check"><input type="checkbox" id="incSol" checked> Imprimir también la solución</label>
+      <div class="botones">
+        <button class="prim" id="btnCrear">Crear sopa</button>
+        <button class="sec" id="btnOtra" title="Misma lista, otra distribución">Otra versión</button>
+        <button class="sec" id="btnSol" aria-pressed="false">Ver solución</button>
+        <button class="acc" id="btnPrint">Imprimir / PDF</button>
+      </div>
+      <div class="aviso" id="aviso" role="status"></div>
+    </section>
+
+    <section class="hoja-wrap" aria-label="Sopa de letras">
+      <div class="hoja" id="hoja">
+        <h2 id="tituloHoja"></h2>
+        <div class="grid" id="grid" aria-label="Cuadrícula"></div>
+        <ul class="lista" id="lista"></ul>
+        <p class="ayuda no-print" style="text-align:center">Consejo: toca las letras para marcarlas mientras juegas en pantalla.</p>
+        <div class="solo-print pie-print">Creada gratis en el Generador de Sopas de Letras de Ediciones Faro Sereno</div>
+      </div>
+      <div class="hoja solo-print" id="hojaSol">
+        <h2 id="tituloSol"></h2>
+        <div class="grid" id="gridSol"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="cta" data-cta hidden>
+    <h3>¿Sin tiempo para armar sopas? Tenemos packs listos para imprimir</h3>
+    <p>50 sopas de letras en <strong>letra grande</strong> para talleres y actividades con adultos mayores: carta y A4, soluciones y licencia para fotocopiar en tu grupo.</p>
+    <a class="boton" data-enlace="muestra">Descargar 3 sopas gratis</a>
+    <a class="boton" data-enlace="pack">Ver el pack completo</a>
+  </aside>
+  <aside class="cta" data-cta hidden>
+    <h3>¿Prefieres un libro impreso?</h3>
+    <p>Libros de pasatiempos en letra grande con soluciones, ideales para regalar a padres y abuelos.</p>
+    <a class="boton" data-enlace="libro">Sopas de letras (Amazon)</a>
+    <a class="boton" data-enlace="libroSudoku">Sudokus (Amazon)</a>
+    <a class="boton" data-enlace="libroNinos">Sopas para niños (Amazon)</a>
+  </aside>
+
+  <section class="info">
+    <h2>Pasatiempos listos para imprimir</h2>
+    <ul class="secciones">
+      <li><a href="sopas-de-letras/"><strong>50 sopas de letras</strong> en letra grande, con solución</a></li>
+      <li><a href="sopas-de-letras-ninos/"><strong>30 sopas de letras para niños</strong> de 6 a 9 años</a></li>
+      <li><a href="sudokus/"><strong>60 sudokus</strong> fáciles, medios y difíciles en letra grande</a></li>
+    </ul>
+  </section>
+
+  <section class="info">
+    <h2>Cómo crear una sopa de letras</h2>
+    <ol>
+      <li>Escribe un título y tu lista de palabras.</li>
+      <li>Elige la dificultad. En <strong>Fácil</strong> las palabras solo van de izquierda a derecha y de arriba hacia abajo.</li>
+      <li>Marca <strong>Letra grande</strong> si es para adultos mayores o niños pequeños.</li>
+      <li>Pulsa <strong>Imprimir / PDF</strong>. Para guardar el archivo, elige «Guardar como PDF» en la ventana de impresión.</li>
+    </ol>
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Es gratis?</h3><p>Sí, sin registro ni límites. Tus palabras no se envían a ningún servidor: todo se genera en tu navegador.</p>
+    <h3>¿Funciona con la Ñ y con tildes?</h3><p>Sí. La Ñ se mantiene siempre. Las tildes se pueden quitar de la cuadrícula para que sea más fácil, o mantener desmarcando la opción.</p>
+    <h3>¿Sirve para estimulación cognitiva de adultos mayores?</h3><p>Las sopas de letras son un pasatiempo muy usado en talleres de adultos mayores para practicar la atención y el vocabulario. Usa letra grande y el nivel Fácil para empezar.</p>
+    <h3>¿Puedo usar las sopas en mi clase o taller?</h3><p>Sí, las sopas que crees aquí son tuyas: imprímelas y compártelas libremente.</p>
+  </section>
+</main>
+<footer>© <span id="anio"></span> Ediciones Faro Sereno · Herramienta gratuita · Sin cookies ni seguimiento</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+const LETRAS = "EEEEAAAAOOOSSSRRRNNNIIIDDLLCCTTUUMMPPBGVYQHFZJÑXK";
+const PROHIBIDAS = ["PUTA","PUTO","CACA","PICO","CULO","PENE","TETA","MIERDA","COJON","PAJA","ZORRA","MAMON","CHUCHA","WEON","HUEVON","NAZI","MATAR","MUERTE","VERGA","CONCHA","CHUPA","FACHO"];
+const DIRS = {
+  facil: [[1,0],[0,1]],
+  media: [[1,0],[0,1],[1,1],[1,-1]],
+  dificil: [[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]]
+};
+let estado = null, verSol = false;
+
+for (let n = 8; n <= 20; n++) $("tam").insertAdjacentHTML("beforeend", `<option value="${n}">${n} × ${n}</option>`);
+$("anio").textContent = new Date().getFullYear();
+
+function normalizar(p, quitarTildes) {
+  let s = p.toUpperCase().replace(/Ñ/g, "\u0001");
+  if (quitarTildes) s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  s = s.replace(/\u0001/g, "Ñ");
+  return s.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, "");
+}
+function leerPalabras() {
+  const crudas = $("palabras").value.split(/[\n,;]+/).map(w => w.trim()).filter(Boolean);
+  const vistos = new Set(), lista = [];
+  for (const w of crudas) {
+    const n = normalizar(w, $("tildes").checked);
+    if (n.length >= 2 && !vistos.has(n)) { vistos.add(n); lista.push({ver: w.toUpperCase(), n}); }
+    if (lista.length >= 30) break;
+  }
+  return lista;
+}
+function lineas(g) {
+  const n = g.length, out = [];
+  for (const [dx, dy] of [[1,0],[0,1],[1,1],[1,-1]])
+    for (let y0 = 0; y0 < n; y0++) for (let x0 = 0; x0 < n; x0++) {
+      const px = x0 - dx, py = y0 - dy;
+      if (px >= 0 && px < n && py >= 0 && py < n) continue;
+      let s = "", x = x0, y = y0;
+      while (x >= 0 && x < n && y >= 0 && y < n) { s += g[y][x]; x += dx; y += dy; }
+      out.push(s, [...s].reverse().join(""));
+    }
+  return out;
+}
+function contar(h, a) { let c = 0, i = -1; while ((i = h.indexOf(a, i + 1)) !== -1) c++; return c; }
+function valida(g, colocadas) {
+  const ls = lineas(g), texto = ls.join("|");
+  const propias = colocadas.map(c => c.n);
+  const rev = s => [...s].reverse().join("");
+  for (const p of PROHIBIDAS)
+    if (!propias.some(n => n.includes(p) || rev(n).includes(p)) && texto.includes(p)) return false;
+  for (const c of colocadas) {
+    // ignorar palabras contenidas en otra palabra de la lista
+    if (propias.some(o => o !== c.n && (o.includes(c.n) || rev(o).includes(c.n)))) continue;
+    let k = ls.reduce((a, l) => a + contar(l, c.n), 0);
+    if (c.n === rev(c.n)) k /= 2;
+    if (k !== 1) return false;
+  }
+  return true;
+}
+function crear(palabras, n, dirs) {
+  let mejor = null;
+  for (let intento = 0; intento < 30; intento++) {
+    const g = Array.from({length: n}, () => Array(n).fill(null));
+    const colocadas = [], faltan = [];
+    for (const w of [...palabras].sort((a, b) => b.n.length - a.n.length)) {
+      let ok = false;
+      if (w.n.length <= n) for (let t = 0; t < 400 && !ok; t++) {
+        const [dx, dy] = dirs[Math.floor(Math.random() * dirs.length)];
+        const x = Math.floor(Math.random() * n), y = Math.floor(Math.random() * n);
+        const ex = x + dx * (w.n.length - 1), ey = y + dy * (w.n.length - 1);
+        if (ex < 0 || ex >= n || ey < 0 || ey >= n) continue;
+        let cabe = true;
+        for (let i = 0; i < w.n.length && cabe; i++) { const c = g[y + dy*i][x + dx*i]; if (c !== null && c !== w.n[i]) cabe = false; }
+        if (!cabe) continue;
+        const celdas = [];
+        for (let i = 0; i < w.n.length; i++) { g[y + dy*i][x + dx*i] = w.n[i]; celdas.push((y + dy*i) * n + x + dx*i); }
+        colocadas.push({...w, celdas}); ok = true;
+      }
+      if (!ok) faltan.push(w);
+    }
+    if (!mejor || faltan.length < mejor.faltan.length) mejor = {g, colocadas, faltan};
+    if (faltan.length === 0) break;
+  }
+  const {g, colocadas} = mejor;
+  const vacias = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (g[y][x] === null) vacias.push([x, y]);
+  mejor.ok = false;
+  for (let r = 0; r < 150 && !mejor.ok; r++) {
+    for (const [x, y] of vacias) g[y][x] = LETRAS[Math.floor(Math.random() * LETRAS.length)];
+    mejor.ok = valida(g, colocadas);
+  }
+  return mejor;
+}
+// Si el cruce de palabras forma una repetición imposible de evitar con el relleno, se rehace la ubicación.
+function crearValida(palabras, n, dirs) {
+  let r;
+  for (let i = 0; i < 12; i++) { r = crear(palabras, n, dirs); if (r.ok || r.faltan.length) return r; }
+  return r;
+}
+function tamañoAuto(palabras) {
+  const largo = Math.max(...palabras.map(p => p.n.length));
+  const letras = palabras.reduce((a, p) => a + p.n.length, 0);
+  return Math.min(20, Math.max(10, largo + 1, Math.ceil(Math.sqrt(letras * 2.2))));
+}
+function generar() {
+  const palabras = leerPalabras();
+  const aviso = $("aviso"); aviso.style.display = "none";
+  if (!palabras.length) { aviso.textContent = "Escribe al menos una palabra."; aviso.style.display = "block"; return; }
+  let n = $("tam").value === "auto" ? tamañoAuto(palabras) : +$("tam").value;
+  let r = crearValida(palabras, n, DIRS[$("nivel").value]);
+  while (r.faltan.length && $("tam").value === "auto" && n < 20) { n++; r = crearValida(palabras, n, DIRS[$("nivel").value]); }
+  estado = {n, ...r};
+  if (r.faltan.length) {
+    aviso.textContent = "No cupieron: " + r.faltan.map(f => f.ver).join(", ") + ". Prueba un tamaño mayor o menos palabras.";
+    aviso.style.display = "block";
+  }
+  dibujar();
+}
+function pintarGrid(el, conSol) {
+  const {n, g, colocadas} = estado;
+  const sol = new Set(colocadas.flatMap(c => c.celdas));
+  el.style.setProperty("--n", n);
+  el.classList.toggle("grande", $("grande").checked);
+  el.innerHTML = g.flat().map((c, i) => `<div class="${sol.has(i) ? "sol" : ""}">${c}</div>`).join("");
+  el.classList.toggle("ver-sol", conSol);
+}
+function dibujar() {
+  const titulo = $("titulo").value.trim() || "Sopa de letras";
+  $("tituloHoja").textContent = titulo;
+  $("tituloSol").textContent = titulo + " — Solución";
+  pintarGrid($("grid"), verSol);
+  pintarGrid($("gridSol"), true);
+  const lista = $("lista");
+  lista.classList.toggle("grande", $("grande").checked);
+  lista.innerHTML = estado.colocadas.map(c => c.ver).sort((a, b) => a.localeCompare(b, "es")).map(w => `<li>${w.replace(/</g, "&lt;")}</li>`).join("");
+}
+$("grid").addEventListener("click", e => { if (e.target.parentElement === $("grid")) e.target.classList.toggle("marcada"); });
+$("btnCrear").onclick = generar;
+$("btnOtra").onclick = generar;
+$("btnSol").onclick = () => { verSol = !verSol; $("btnSol").setAttribute("aria-pressed", verSol); $("btnSol").textContent = verSol ? "Ocultar solución" : "Ver solución"; if (estado) pintarGrid($("grid"), verSol); };
+$("btnPrint").onclick = () => { document.body.classList.toggle("sin-sol", !$("incSol").checked); window.print(); };
+for (const id of ["nivel", "tam", "grande", "tildes"]) $(id).addEventListener("change", generar);
+$("titulo").addEventListener("input", () => estado && dibujar());
+
+
+generar();
+</script>
+<script src="enlaces.js"></script>
+</body>
+</html>
