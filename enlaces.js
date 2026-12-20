@@ -4,7 +4,7 @@ const ENLACES = {
   muestra: "https://farosereno.gumroad.com/l/sopas-gratis",               // Gumroad: muestra gratis de 3 sopas
   pack: "https://farosereno.gumroad.com/l/sopas-letra-grande",            // Gumroad: pack de 50 sopas imprimibles
   packSudoku: "https://farosereno.gumroad.com/l/sudokus-letra-grande",    // Gumroad: pack de sudokus imprimibles
-  libro: "",         // Amazon: Sopas de Letras Letra Grande
+  libro: "https://www.amazon.com/dp/B0HWZNWKND",         // Amazon: Sopas de Letras Letra Grande
   libroSudoku: "",   // Amazon: Sudoku Letra Grande
   libroNinos: ""     // Amazon: Sopa de letras para niños
 };
